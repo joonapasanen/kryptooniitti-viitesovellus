@@ -40,10 +40,24 @@
         <label for="journal">Journal</label>
         <input id="journal" name="journal"
                value="{{ form_data.get('journal', reference.journal) if form_data else reference.journal }}">
+       
+        <label for="booktitle">Book title</label>
+        <input id="booktitle" name="booktitle"
+               value="{{ form_data.get('booktitle', reference.booktitle) if form_data else reference.booktitle }}">
 
-        <button type="submit">Tallenna</button>
+        <label for="pages">Pages</label>
+        <input id="pages" name="pages"
+               value="{{ form_data.get('pages', reference.pages) if form_data else reference.pages }}">
+
+        <label for="volume">Volume</label>
+        <input id="volume" name="volume"
+               value="{{ form_data.get('volume', reference.volume) if form_data else reference.volume }}">
+
+        <button type="submit">Modify</button>
     </form>
 
-    <a href="{{ url_for('index') }}">Peruuta</a>
+    <form action="/" method="get">
+       <button type="submit">Back to home page</button>
+    </form>
 </body>
 </html>

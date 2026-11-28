@@ -9,12 +9,20 @@ Remove reference
 <h2>Remove reference</h2>
 
 {% for reference in references %}
-    <form action="/remove_reference/{{ reference.id }}" method="POST">
-        <input type="text" value="{{ reference.content }}" readonly>
-        <button type="submit">Remove</button>
-    </form>
+    <section style="border: 1px solid #999; border-radius: 6px; margin: 16px 0; padding: 16px;">
+        <h3>{{ reference.cite_key }}</h3>
+        <p>{{ reference.content }}</p>
+
+        <form action="/remove_reference/{{ reference.id }}" method="POST">
+            <button type="submit">Remove</button>
+        </form>
+    </section>
 {% else %}
     <p>No references to remove.</p>
 {% endfor %}
+
+<form action="/" method="GET">
+    <button type="submit">Back to home page</button>
+</form>
 
 {% endblock %}

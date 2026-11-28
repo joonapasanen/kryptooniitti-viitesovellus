@@ -128,7 +128,10 @@ def update_reference(reference_id, form):
                 title = :title,
                 year = :year,
                 publisher = :publisher,
-                journal = :journal
+                journal = :journal,
+                booktitle = :booktitle,
+                pages = :pages,
+                volume = :volume
             WHERE id = :id"""),
         parameters,
     )
