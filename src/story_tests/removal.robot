@@ -13,7 +13,7 @@ Add Reference, Click Remove, Check Removal
     Front Page Should Be Open
     Page Should Contain    testbook
 
-    Remove Reference    Testing Book
+    Remove Reference    testbook
 
     Front Page Should Be Open
     Page Should Not Contain    testbook
@@ -30,11 +30,11 @@ Add Book With Ten Authors And Others, Check Removals
     Page Should Contain    tenauthorsbook
     Page Should Contain    others
 
-    Remove Reference    Book With Ten Authors
+    Remove Reference    tenauthorsbook
     Page Should Not Contain    Book With Ten Authors
     Page Should Not Contain    tenauthorsbook
 
-    Remove Reference    Testing Book
+    Remove Reference    testbook
     Front Page Should Be Open
     Page Should Not Contain    testbook
 
@@ -45,7 +45,7 @@ Add Article With Five Authors, Check Removal
     Front Page Should Be Open
     Page Should Contain    testbook
 
-    Remove Reference    Testing Book
+    Remove Reference    testbook
 
     Front Page Should Be Open
     Page Should Not Contain    testbook

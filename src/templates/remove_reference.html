@@ -14,7 +14,7 @@ Remove reference
         <p>{{ reference.content }}</p>
 
         <form action="/remove_reference/{{ reference.id }}" method="POST">
-            <button type="submit">Remove</button>
+            <button type="submit" id="remove">Remove</button>
         </form>
     </section>
 {% else %}

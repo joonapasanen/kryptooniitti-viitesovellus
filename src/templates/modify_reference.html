@@ -53,11 +53,11 @@
         <input id="volume" name="volume"
                value="{{ form_data.get('volume', reference.volume) if form_data else reference.volume }}">
 
-        <button type="submit">Modify</button>
+        <button type="submit" id="modify">Modify</button>
     </form>
 
     <form action="/" method="get">
-       <button type="submit">Back to home page</button>
+       <button type="submit" id="home">Back to home page</button>
     </form>
 </body>
 </html>

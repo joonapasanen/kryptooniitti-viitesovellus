@@ -16,7 +16,7 @@ Create And Modify Reference, Check Reference
 
     Click    xpath=//li[contains(., "book1")]//a
     Fill Text    input[name="author"]    Modified Author
-    Click    button[type="submit"]
+    Click    id=modify
 
     Reference Should Be Listed    Modified Author
     Reload

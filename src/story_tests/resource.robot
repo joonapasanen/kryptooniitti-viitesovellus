@@ -64,10 +64,10 @@ Create Article Reference
     Create Reference    article    ${cite_key}    ${title}    ${year}    ${journal}    @{authors}
 
 Remove Reference
-    [Arguments]    ${title}
+    [Arguments]    ${cite_key}
     Go To Front Page
     Click    button >> text="Remove reference"
-    Click    form:has(input[value*="${title}"]) button[type="submit"]
+    Click    section:has(h3:has-text("${cite_key}")) button[type="submit"]
 
 Reference Should Be Listed
     [Arguments]    ${text}
