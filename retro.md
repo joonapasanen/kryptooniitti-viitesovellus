@@ -38,3 +38,24 @@ Parannuskohteet:
 - User storyt pilkottaisiin tarkemmin yhdessä taskeihin
 - Enemmän kommunikaatiota
 - Työmäärän tarkempi suunnittelu
+
+
+Sprintti 3 (Glad, Mad, Sad -tekniikka):
+
+Glad:
+- Kaikki asetetut tavoitteet saavutettiin
+- Työmääräarvio ei ylittynyt
+- Sovellus tällä hetkellä hyvällä mallilla
+
+Sad:
+- Myöhässä oleminen aika ajoin
+- Välillä ryhmätapaamisessa ei niin paljoa tekemistä
+- Viesti sovelluksen väliaikaisesta toimimattomuudesta OKD-klusterilla
+
+Mad:
+- Ei vihastuttavia asioita
+
+Parannuskohteet:
+- Asiakastapaamisen jälkeen heti muistiinpanot, kun tuoreessa muistissa asiat
+- Enemmän yhteiskatselmointia
+- Enemmän kommunikaatiota
