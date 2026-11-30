@@ -55,3 +55,5 @@ Sprint 3 Backlog:
 
 OKD-klusteri URL:
 [OKD-klusteri](https://route-ohjelmistotuotanto-lahiopetus-2026-2.ext.okd-cs-test-0.k8s.cs.helsinki.fi)
+
+[![codecov](https://codecov.io/gh/joonapasanen/kryptooniitti-viitesovellus/graph/badge.svg?token=S2MCZMLI5D)](https://codecov.io/gh/joonapasanen/kryptooniitti-viitesovellus)
