@@ -68,3 +68,18 @@ Test All Reference Types
     Get Text    ul li:has-text("Martin09")    contains    Clean Code: A Handbook of Agile Software Craftsmanship
     Get Text    ul li:has-text("Martin09")    contains    2008
     Get Text    ul li:has-text("Martin09")    contains    Prentice Hall
+
+Test Optional Article Fields Can Be Empty
+    Go To    ${HOME_URL}/create_reference?r_type=article
+    Fill Text    input[name="cite_key"]    optional-article
+    Fill Text    input[name="author"]    Test Author
+    Fill Text    input[name="title"]    Article without optional fields
+    Fill Text    input[name="journal"]    Example Journal
+    Fill Text    input[name="year"]    2024
+    Click    button >> text="Create"
+    Get Element Count    ul li:has-text("optional-article")    ==    1
+    Get Text    ul li:has-text("optional-article")    contains    optional-article
+    Get Text    ul li:has-text("optional-article")    contains    Test Author
+    Get Text    ul li:has-text("optional-article")    contains    Article without optional fields
+    Get Text    ul li:has-text("optional-article")    contains    Example Journal
+    Get Text    ul li:has-text("optional-article")    contains    2024
