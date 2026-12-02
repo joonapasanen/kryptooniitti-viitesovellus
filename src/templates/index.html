@@ -24,18 +24,27 @@
 <ul style="list-style: none; padding: 0;">
   {% for reference in references %}
   <li style="border: 2px solid #333; margin: 12px 0; padding: 12px;">
+    <div style="float: right; text-align: center; margin-left: 16px;">
+      <div style="font-size: 0.9em; color: #333; margin-bottom: 4px;">
+        Reference type
+      </div>
+      <span style="display: inline-block; width: 180px; box-sizing: border-box;
+                  padding: 5px 8px; border: 1px solid #bbb; border-radius: 4px;
+                  background: #f5f5f5; text-align: center;">
+        <strong>{{ reference.r_type }}</strong>
+      </span>
+    </div>
     <strong>Cite key:</strong> {{ reference.cite_key }}<br>
     <strong>Author:</strong> {{ reference.author }}<br>
     <strong>Title:</strong> {{ reference.title }}<br>
+    <strong>Year:</strong> {{ reference.year }}<br>
     {% if reference.r_type == "book" %}
     <strong>Publisher:</strong> {{ reference.publisher }}<br>
     {% elif reference.r_type == "article" %}
     <strong>Journal:</strong> {{ reference.journal }}<br>
     <strong>Volume:</strong> {{ reference.volume }}<br>
     <strong>Pages:</strong> {{ reference.pages }}<br>
-    {% endif %}
-    <strong>Year:</strong> {{ reference.year }}<br>
-    {% if reference.r_type == "inproceedings" %}
+    {% elif reference.r_type == "inproceedings" %}
     <strong>Booktitle:</strong> {{ reference.booktitle }}<br>
     {% endif %} 
     <a href="{{ url_for('modify_reference', reference_id=reference.id) }}">Modify reference</a>
