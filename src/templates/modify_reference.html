@@ -31,27 +31,41 @@
 
         <label for="year">Year</label>
         <input id="year" name="year"
-               value="{{ form_data.get('year', reference.year) if form_data else reference.year }}">
+               value="{{ form_data.get('year', reference.year) if form_data else reference.year }}"
+               required pattern="[0-9]{4}" inputmode="numeric" title="Enter exactly four digits">
 
-        <label for="publisher">Publisher</label>
-        <input id="publisher" name="publisher"
-               value="{{ form_data.get('publisher', reference.publisher) if form_data else reference.publisher }}">
+        {% if reference.r_type == "book" %}
+              <label for="publisher">Publisher</label>
+              <input id="publisher" name="publisher"
+                     value="{{ form_data.get('publisher', reference.publisher) if form_data else reference.publisher }}"
+                     required>
 
-        <label for="journal">Journal</label>
-        <input id="journal" name="journal"
-               value="{{ form_data.get('journal', reference.journal) if form_data else reference.journal }}">
-       
-        <label for="booktitle">Book title</label>
-        <input id="booktitle" name="booktitle"
-               value="{{ form_data.get('booktitle', reference.booktitle) if form_data else reference.booktitle }}">
+       {% elif reference.r_type == "article" %}
+              <label for="journal">Journal</label>
+              <input id="journal" name="journal"
+                     value="{{ form_data.get('journal', reference.journal) if form_data else reference.journal }}"
+                     required>
 
-        <label for="pages">Pages</label>
-        <input id="pages" name="pages"
-               value="{{ form_data.get('pages', reference.pages) if form_data else reference.pages }}">
-
-        <label for="volume">Volume</label>
-        <input id="volume" name="volume"
+              <label for="volume">Volume</label>
+              <input id="volume" name="volume"
                value="{{ form_data.get('volume', reference.volume) if form_data else reference.volume }}">
+
+
+              {% set page_parts = reference.pages.split('--') if reference.pages else ['', ''] %}
+              <label for="pages_start">First page</label>
+              <input id="pages_start" name="pages_start"
+                     value="{{ form_data.get('pages_start', page_parts[0]) if form_data else page_parts[0] }}">
+
+              <label for="pages_end">Last page</label>
+              <input id="pages_end" name="pages_end"
+                     value="{{ form_data.get('pages_end', page_parts[1]) if form_data else page_parts[1] }}">
+
+       {% elif reference.r_type == "inproceedings" %}
+              <label for="booktitle">Book title</label>
+              <input id="booktitle" name="booktitle"
+                     value="{{ form_data.get('booktitle', reference.booktitle) if form_data else reference.booktitle }}">
+
+       {% endif %}
 
         <button type="submit" id="modify">Modify</button>
     </form>
