@@ -69,6 +69,15 @@ Test All Reference Types
     Get Text    ul li:has-text("Martin09")    contains    2008
     Get Text    ul li:has-text("Martin09")    contains    Prentice Hall
 
+    Get Element States    ul li:has-text("VPL11") span    contains    visible
+    Get Text    ul li:has-text("VPL11") span    ==    inproceedings
+
+    Get Element States    ul li:has-text("CBH91") span    contains    visible
+    Get Text    ul li:has-text("CBH91") span    ==    article
+
+    Get Element States    ul li:has-text("Martin09") span    contains    visible
+    Get Text    ul li:has-text("Martin09") span    ==    book
+
 Test Optional Article Fields Can Be Empty
     Go To    ${HOME_URL}/create_reference?r_type=article
     Fill Text    input[name="cite_key"]    optional-article
