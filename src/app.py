@@ -1,6 +1,6 @@
 from flask import Response, flash, jsonify, redirect, render_template, request
 
-from bibtex import references_to_bibtex
+from bibtex import reference_to_bibtex, references_to_bibtex
 from config import app, test_env
 from db_helper import reset_db
 from repositories.references_repository import (create_reference,
@@ -8,6 +8,7 @@ from repositories.references_repository import (create_reference,
                                                 remove_reference,
                                                 update_reference)
 
+app.add_template_filter(reference_to_bibtex, "bibtex")
 
 @app.route("/")
 def index():

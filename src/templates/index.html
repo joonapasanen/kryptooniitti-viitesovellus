@@ -48,6 +48,8 @@
     <strong>Booktitle:</strong> {{ reference.booktitle }}<br>
     {% endif %} 
     <a href="{{ url_for('modify_reference', reference_id=reference.id) }}">Modify reference</a>
+    <pre id="bibtex-{{ reference.id }}" hidden>{{ reference | bibtex }}</pre>
+    <button type="button" class="copy-bibtex" data-target="bibtex-{{ reference.id }}">Copy BibTeX</button>
   </li>
   {% else %}
   <li>No references created yet.</li>

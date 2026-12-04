@@ -7,5 +7,21 @@
   </head>
   <body>
     {% block body %}{% endblock %}
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".copy-bibtex");
+        if (!button) return;
+        const text = document.getElementById(button.dataset.target).textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          button.textContent = "Copied!";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        setTimeout(() => {
+          button.textContent = "Copy BibTeX";
+        }, 1500);
+      });
+    </script>
   </body>
 </html>
