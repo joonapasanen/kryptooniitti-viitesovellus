@@ -1,77 +1,226 @@
 <!doctype html>
-<html lang="fi">
+<html lang="en">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Modify references</title>
+    <style>
+        :root {
+            font-family: "Segoe UI", sans-serif;
+            color: #23332e;
+            background: #f1f5f2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 48px 20px;
+        }
+
+        main {
+            width: min(100%, 620px);
+            margin: 0 auto;
+            padding: 32px;
+            background: #fff;
+            border: 1px solid #d8e2dc;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgb(35 51 46 / 7%);
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            font-size: 1.7rem;
+        }
+
+        .fields {
+            display: grid;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .field {
+            display: grid;
+            gap: 7px;
+        }
+
+        label {
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            min-height: 42px;
+            padding: 9px 11px;
+            border: 1px solid #b8c8bf;
+            border-radius: 4px;
+            background: #fff;
+            color: inherit;
+            font: inherit;
+        }
+
+        input:focus {
+            border-color: #26735e;
+            outline: 2px solid #26735e;
+            outline-offset: 1px;
+        }
+
+        .messages {
+            margin: 0 0 20px;
+            padding: 12px 14px;
+            border-left: 4px solid #26735e;
+            background: #edf5f0;
+        }
+
+        .messages p {
+            margin: 0;
+        }
+
+        button {
+            min-height: 42px;
+            padding: 9px 16px;
+            border: 0;
+            border-radius: 4px;
+            background: #26735e;
+            color: #fff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d5e4c;
+        }
+
+        .home-form {
+            margin-top: 10px;
+        }
+
+        .home-form button {
+            border: 1px solid #b8c8bf;
+            background: #fff;
+            color: #23332e;
+        }
+
+        .home-form button:hover {
+            background: #f1f5f2;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 20px 14px;
+            }
+
+            main {
+                padding: 24px 18px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>Modify references</h1>
+    <main>
+        <h1>Modify references</h1>
 
-    {% for message in get_flashed_messages() %}
-        <p>{{ message }}</p>
-    {% endfor %}
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
 
-    <form method="post">
-        <input type="hidden" name="r_type" value="{{ reference.r_type }}">
+        <form method="post">
+            <input type="hidden" name="r_type" value="{{ reference.r_type }}">
 
-        <label for="cite_key">Cite key</label>
-        <input id="cite_key" name="cite_key"
-               value="{{ form_data.get('cite_key', reference.cite_key) if form_data else reference.cite_key }}"
-               required>
+            <div class="fields">
+                <div class="field">
+                    <label for="cite_key">Cite key</label>
+                    <input id="cite_key" name="cite_key"
+                           value="{{ form_data.get('cite_key', reference.cite_key) if form_data else reference.cite_key }}"
+                           required>
+                </div>
 
-        <label for="author">Authors</label>
-        <input id="author" name="author"
-               value="{{ form_data.get('author', reference.author) if form_data else reference.author }}"
-               required>
+                <div class="field">
+                    <label for="author">Authors</label>
+                    <input id="author" name="author"
+                           value="{{ form_data.get('author', reference.author) if form_data else reference.author }}"
+                           required>
+                </div>
 
-        <label for="title">Title</label>
-        <input id="title" name="title"
-               value="{{ form_data.get('title', reference.title) if form_data else reference.title }}"
-               required>
+                <div class="field">
+                    <label for="title">Title</label>
+                    <input id="title" name="title"
+                           value="{{ form_data.get('title', reference.title) if form_data else reference.title }}"
+                           required>
+                </div>
 
-        <label for="year">Year</label>
-        <input id="year" name="year"
-               value="{{ form_data.get('year', reference.year) if form_data else reference.year }}"
-               required pattern="[0-9]{4}" inputmode="numeric" title="Enter exactly four digits">
+                <div class="field">
+                    <label for="year">Year</label>
+                    <input id="year" name="year"
+                           value="{{ form_data.get('year', reference.year) if form_data else reference.year }}"
+                           required pattern="[0-9]{4}" inputmode="numeric"
+                           title="Enter exactly four digits">
+                </div>
 
-        {% if reference.r_type == "book" %}
-              <label for="publisher">Publisher</label>
-              <input id="publisher" name="publisher"
-                     value="{{ form_data.get('publisher', reference.publisher) if form_data else reference.publisher }}"
-                     required>
+                {% if reference.r_type == "book" %}
+                    <div class="field">
+                        <label for="publisher">Publisher</label>
+                        <input id="publisher" name="publisher"
+                               value="{{ form_data.get('publisher', reference.publisher) if form_data else reference.publisher }}"
+                               required>
+                    </div>
 
-       {% elif reference.r_type == "article" %}
-              <label for="journal">Journal</label>
-              <input id="journal" name="journal"
-                     value="{{ form_data.get('journal', reference.journal) if form_data else reference.journal }}"
-                     required>
+                {% elif reference.r_type == "article" %}
+                    <div class="field">
+                        <label for="journal">Journal</label>
+                        <input id="journal" name="journal"
+                               value="{{ form_data.get('journal', reference.journal) if form_data else reference.journal }}"
+                               required>
+                    </div>
 
-              <label for="volume">Volume</label>
-              <input id="volume" name="volume"
-               value="{{ form_data.get('volume', reference.volume) if form_data else reference.volume }}">
+                    <div class="field">
+                        <label for="volume">Volume</label>
+                        <input id="volume" name="volume"
+                               value="{{ form_data.get('volume', reference.volume) if form_data else reference.volume }}">
+                    </div>
 
+                    {% set page_parts = reference.pages.split('--') if reference.pages else ['', ''] %}
+                    <div class="field">
+                        <label for="pages_start">First page</label>
+                        <input id="pages_start" name="pages_start"
+                               value="{{ form_data.get('pages_start', page_parts[0]) if form_data else page_parts[0] }}">
+                    </div>
 
-              {% set page_parts = reference.pages.split('--') if reference.pages else ['', ''] %}
-              <label for="pages_start">First page</label>
-              <input id="pages_start" name="pages_start"
-                     value="{{ form_data.get('pages_start', page_parts[0]) if form_data else page_parts[0] }}">
+                    <div class="field">
+                        <label for="pages_end">Last page</label>
+                        <input id="pages_end" name="pages_end"
+                               value="{{ form_data.get('pages_end', page_parts[1]) if form_data else page_parts[1] }}">
+                    </div>
 
-              <label for="pages_end">Last page</label>
-              <input id="pages_end" name="pages_end"
-                     value="{{ form_data.get('pages_end', page_parts[1]) if form_data else page_parts[1] }}">
+                {% elif reference.r_type == "inproceedings" %}
+                    <div class="field">
+                        <label for="booktitle">Book title</label>
+                        <input id="booktitle" name="booktitle"
+                               value="{{ form_data.get('booktitle', reference.booktitle) if form_data else reference.booktitle }}">
+                    </div>
+                {% endif %}
+            </div>
 
-       {% elif reference.r_type == "inproceedings" %}
-              <label for="booktitle">Book title</label>
-              <input id="booktitle" name="booktitle"
-                     value="{{ form_data.get('booktitle', reference.booktitle) if form_data else reference.booktitle }}">
+            <button type="submit" id="modify">Modify</button>
+        </form>
 
-       {% endif %}
-
-        <button type="submit" id="modify">Modify</button>
-    </form>
-
-    <form action="/" method="get">
-       <button type="submit" id="home">Back to home page</button>
-    </form>
+        <form action="/" method="get" class="home-form">
+            <button type="submit" id="home">Back to home page</button>
+        </form>
+    </main>
 </body>
 </html>
