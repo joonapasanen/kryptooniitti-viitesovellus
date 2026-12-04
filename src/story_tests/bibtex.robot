@@ -32,3 +32,12 @@ Download Empty BibTeX File Without References
     ${bibtex}=    Download BibTeX    empty.bib
 
     Should Be Empty    ${bibtex}
+
+Copy BibTeX Of Single Reference To Clipboard
+    Create Book Reference    book1    Clean Code    2009    Doe, Jane
+    Go To Front Page
+    Click    ul li:has-text("book1") >> button.copy-bibtex
+    Get Text    ul li:has-text("book1") >> button.copy-bibtex    ==    Copied!
+    ${clipboard}=    Evaluate JavaScript    ${None}    navigator.clipboard.readText()
+    Should Contain    ${clipboard}    @book{book1,
+    Should Contain    ${clipboard}    title = {Clean Code},
