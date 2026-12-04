@@ -10,8 +10,18 @@ uv run python3 src/index.py &
 
 echo "started Flask server"
 
-while [[ "$(curl -s -o /dev/null -w ''%{http_code}'' localhost:5001)" != "200" ]];
-  do sleep 1;
+deadline=$((SECONDS + 30))
+while true; do
+  status=$(curl -s -o /dev/null -w '%{http_code}' --max-time 1 http://localhost:5001)
+  if [[ "$status" == "200" ]]; then
+    break
+  fi
+  if [[ $SECONDS -ge $deadline ]]; then
+    echo "Flask server did not become ready before the timeout" >&2
+    kill $(lsof -t -i:5001) 2>/dev/null || true
+    exit 1
+  fi
+  sleep 1
 done
 
 echo "Flask server is ready"
