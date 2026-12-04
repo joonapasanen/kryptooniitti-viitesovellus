@@ -3,10 +3,12 @@ from flask import Response, flash, jsonify, redirect, render_template, request
 from bibtex import reference_to_bibtex, references_to_bibtex
 from config import app, test_env
 from db_helper import reset_db
+from doi import fetch_doi
 from repositories.references_repository import (create_reference,
                                                 get_references,
                                                 remove_reference,
                                                 update_reference)
+from util import UserInputError
 
 app.add_template_filter(reference_to_bibtex, "bibtex")
 
@@ -14,6 +16,16 @@ app.add_template_filter(reference_to_bibtex, "bibtex")
 def index():
     references = get_references()
     return render_template("index.html", references=references)
+
+
+def prefill_from_doi(doi):
+    if not doi:
+        return {}
+    try:
+        return fetch_doi(doi)
+    except UserInputError as error:
+        flash(str(error))
+        return {}
 
 
 @app.route("/create_reference")
@@ -25,10 +37,16 @@ def new():
     except (TypeError, ValueError):
         author_count = 1
 
+    prefill = prefill_from_doi(request.args.get("doi"))
+    if prefill:
+        ref_type = prefill["r_type"]
+        author_count = max(1, len(prefill["authors"]))
+
     return render_template(
         "new_reference.html",
         ref_type=ref_type,
         author_count=author_count,
+        prefill=prefill,
     )
 
 

@@ -18,6 +18,12 @@ Create a new reference
   {% endwith %}
 
   <form action="/create_reference" method="get">
+    <label for="doi">DOI:</label>
+    <input id="doi" name="doi" placeholder="10.1145/3368089.3409741">
+    <button type="submit">Fetch</button>
+  </form>
+
+  <form action="/create_reference" method="get">
     <label for="r_type">Reference type:</label>
     <select id="r_type" name="r_type">
       <option value="book" {% if ref_type == "book" %}selected{% endif %}>Book</option>
@@ -47,11 +53,11 @@ Create a new reference
     <input type="hidden" name="r_type" value="book">
     Cite key: <input name="cite_key" required><br>
     {% for author_number in range(1, author_count + 1) %}
-    Author {{ author_number }}: <input name="author" required><br>
+    Author {{ author_number }}: <input name="author" required value="{{ (prefill.authors or [])[author_number - 1] }}"><br>
     {% endfor %}
-    Title: <input name="title" required><br>
-    Publisher: <input name="publisher" required><br>
-    Year: <input name="year" required pattern="[0-9]{4}" inputmode="numeric" title="Enter exactly 4 digits"><br>
+    Title: <input name="title" required value="{{ prefill.title }}"><br>
+    Publisher: <input name="publisher" required value="{{ prefill.publisher }}"><br>
+    Year: <input name="year" required value="{{ prefill.year }}" pattern="[0-9]{4}" inputmode="numeric" title="Enter exactly 4 digits"><br>
     <button type="submit">Create</button>
   </form>
   {% elif ref_type == "article" %}
@@ -59,16 +65,16 @@ Create a new reference
     <input type="hidden" name="r_type" value="article">
     Cite key: <input name="cite_key" required><br>
     {% for author_number in range(1, author_count + 1) %}
-    Author {{ author_number }}: <input name="author" required><br>
+    Author {{ author_number }}: <input name="author" required value="{{ (prefill.authors or [])[author_number - 1] }}"><br>
     {% endfor %}
-    Title: <input name="title" required><br>
-    Journal: <input name="journal" required><br>
+    Title: <input name="title" required value="{{ prefill.title }}"><br>
+    Journal: <input name="journal" required value="{{ prefill.journal }}"><br>
     Volume: <input name="volume"><br>
     Pages:
     <input name="pages_start" aria-label="First page">
     &ndash;
     <input name="pages_end" aria-label="Last page"><br>
-    Year: <input name="year" required pattern="[0-9]{4}" inputmode="numeric" title="Enter exactly 4 digits"><br>
+    Year: <input name="year" required value="{{ prefill.year }}" pattern="[0-9]{4}" inputmode="numeric" title="Enter exactly 4 digits"><br>
     <button type="submit">Create</button>
   </form>
   {% elif ref_type == "inproceedings" %}
@@ -76,11 +82,11 @@ Create a new reference
     <input type="hidden" name="r_type" value="inproceedings">
     Cite key: <input name="cite_key" required><br>
     {% for author_number in range(1, author_count + 1) %}
-    Author {{ author_number }}: <input name="author" required><br>
+    Author {{ author_number }}: <input name="author" required value="{{ (prefill.authors or [])[author_number - 1] }}"><br>
     {% endfor %}
-    Title: <input name="title" required><br>
-    Booktitle: <input name="booktitle" required><br>
-    Year: <input name="year" required pattern="[0-9]{4}" inputmode="numeric" title="Enter exactly 4 digits"><br>
+    Title: <input name="title" required value="{{ prefill.title }}"><br>
+    Booktitle: <input name="booktitle" required value="{{ prefill.booktitle }}"><br>
+    Year: <input name="year" required value="{{ prefill.year }}" pattern="[0-9]{4}" inputmode="numeric" title="Enter exactly 4 digits"><br>
     <button type="submit">Create</button>
   </form>
   {% endif %}
