@@ -67,6 +67,7 @@ Remove Reference
     [Arguments]    ${cite_key}
     Go To Front Page
     Click    button >> text="Remove reference"
+    Handle Future Dialogs    action=accept
     Click    section:has(h3:has-text("${cite_key}")) button[type="submit"]
 
 Reference Should Be Listed
