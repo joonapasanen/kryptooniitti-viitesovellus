@@ -41,6 +41,9 @@ Definition of Done määrittely:
 Pelisäännöt:
 [Pelisäännöt](https://github.com/joonapasanen/kryptooniitti-viitesovellus/blob/main/pelisaannot.md)
 
+Raportti:
+[Raportti](https://github.com/joonapasanen/kryptooniitti-viitesovellus/blob/main/raportti.md)
+
 Product Backlog:
 [Product Backlog](https://github.com/users/joonapasanen/projects/1/views/1)
 
